@@ -20,3 +20,5 @@ Generally, a slice location is repeated if there is an artifact on the images. Y
 Some MRI images are not consistent (in size, shape, or structure). What should we do about these?
 
 We have opted to include as many cases as possible in this dataset. As this is real data from many sources, it is bound to have some amount of unwanted variability. You should do your best to handle these files. Since this is a two stage competition and the test set may have unseen abnormalities, we recommend including some form of error catching as you write your code.
+
+![](https://kaggle2.blob.core.windows.net/competitions/kaggle/4729/media/heart-illustration2-resized.jpg)
