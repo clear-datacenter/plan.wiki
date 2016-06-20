@@ -61,3 +61,18 @@ Id,P0,P1,P2,P3,...,P599
 ...
 etc
 ```
+
+## 相关资源
+
+
+[Tutorial](https://www.kaggle.com/c/second-annual-data-science-bowl/details/fourier-based-tutorial) by Alex Newton, Booz Allen Hamilton
+
+[Deep Learning Tutorial](https://www.kaggle.com/c/second-annual-data-science-bowl/details/deep-learning-tutorial) written by Vu Tran, Alex Newton, Booz Allen Hamilton
+
+[Video](https://youtu.be/dFu_5T0ODrM) walk-through of MRI data with Dr. Andrew Arai, NHLBI
+
+[Sunnybrook Competition Data](http://www.cardiacatlas.org/studies/sunnybrook-cardiac-data/)
+
+[NVIDIA Deep Learning Online Courses](https://developer.nvidia.com/deep-learning-courses)
+
+Access to hands-on labs from NVIDIA. [Register](https://developer.nvidia.com/qwiklabs-signup) using promo code KAGGLE
