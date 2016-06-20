@@ -1,0 +1,1 @@
+https://www.kaggle.com/c/second-annual-data-science-bowl/forums/t/19351/just-to-be-100-sure-annotating-in-2nd-round-reproducibility
