@@ -1,10 +1,6 @@
 https://thoughts.t37.net/how-we-reindexed-36-billions-documents-in-5-days-within-the-same-elasticsearch-cluster-cd9c054d1db8#.uncpuydlg
 ### How we reindexed 36 billion documents in 5 days within the same Elasticsearch cluster
 
-<div class="section-inner sectionLayout--fullWidth">
-![](https://d262ilb51hltx0.cloudfront.net/freeze/max/30/1*Qt5GuHSszOCOyINuyix_sA.jpeg?q=20)
-
-
 ![](https://d262ilb51hltx0.cloudfront.net/max/2000/1*Qt5GuHSszOCOyINuyix_sA.jpeg)
 
 At [Synthesio](http://www.synthesio.com), we use [ElasticSearch](http://elastic.co) at various places to run complex queries that fetch up to 50 million rich documents out of tens of billion in the blink of an eye. Elasticsearch makes it fast and easily scalable where running the same queries over multiple MySQL clusters would take minutes and crash a few servers on the way. Every day, we push Elasticsearch boundaries further, and going deeper and deeper in its internals leads to even more love.
