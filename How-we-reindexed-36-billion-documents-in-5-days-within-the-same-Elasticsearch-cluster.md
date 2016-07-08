@@ -204,7 +204,8 @@ Unfortunately, for some reasons, we had missing documents because our scroll kee
 
 #### Logstash configuration
 
-<pre name="16d0" id="16d0" class="graf--pre graf-after--h4">input {  
+```
+input {  
   elasticsearch {  
     hosts => [ "local elasticsearch node" ]  
     index => "index to read from"  
@@ -215,7 +216,7 @@ Unfortunately, for some reasons, we had missing documents because our scroll kee
   }  
 }</pre>
 
-<pre name="9037" id="9037" class="graf--pre graf-after--pre">output {  
+output {  
   elasticsearch {  
     host => "remote elasticsearch node"  
     index => "index to write to"  
@@ -229,22 +230,22 @@ Unfortunately, for some reasons, we had missing documents because our scroll kee
   }  
 }</pre>
 
-<pre name="3f1f" id="3f1f" class="graf--pre graf-after--pre">filter {  
+filter {  
   mutate {  
     rename => { "some field" => "some other field" }  
     rename => { "another field" => "somewhere else" }  
     remove_field => [ "something", "something else", "another field", "some field", "[@timestamp](http://twitter.com/timestamp "Twitter profile for @timestamp")", "[@version](http://twitter.com/version "Twitter profile for @version")" ]  
   }  
-}</pre>
+}
+```
 
 #### Reindexing Elasticsearch configuration
 
 We changed only a few settings for that reindexing.
-
-<pre name="96e8" id="96e8" class="graf--pre graf-after--p">memory:  
+```
+memory:  
   index_buffer_size: 50% (instead of 10%)</pre>
-
-<pre name="93c1" id="93c1" class="graf--pre graf-after--pre">index:  
+index:  
   store:  
     throttle:  
       type : "none" (as fast as your SSD can go)  
@@ -252,11 +253,11 @@ We changed only a few settings for that reindexing.
     disable_flush: true  
   refresh_interval: -1 (instead of 1s)</pre>
 
-<pre name="bc6a" id="bc6a" class="graf--pre graf-after--pre">indices:  
+indices:  
   store:  
     throttle:  
       max_bytes_per_sec: "2gb"</pre>
-
+```
 We wanted to limit the Lucene refreshes as much as we could, preferring to manage hundreds of thousand segments instead of limiting our throughput for CPU overhead.
 
 #### Introducing Yoko and Moulinette
@@ -265,12 +266,14 @@ To manage the indexing process, we have created 2 simple tools: Yoko and Mouline
 
 Yoko and Moulinette use a simple MySQL database with every index to process, query to run and status. The data model is pretty self explanatory:
 
-<pre name="cdf6" id="cdf6" class="graf--pre graf-after--p">CREATE TABLE `yoko` (  
+```
+CREATE TABLE `yoko` (  
   `index_from` varchar(16) NOT NULL,  
   `index_to` varchar(16) NOT NULL,  
   `logstash_query` text NOT NULL,  
   `status` enum("todo", "processing", "done", "complete", "failed") DEFAULT "todo"  
-);</pre>
+);
+```
 
 Before indexing, we fill in the Yoko database with every index we want to migrate along with all the logstash queries we need to run. One line contains the source index, destination index and the query to reindex 1 hour of data.
 
@@ -282,13 +285,15 @@ Yoko is a simple Python daemon that manages the global indexing processes. It:
 *   Delete each monthly index when every day of a month is "complete".
 *   Changes the refresh values when a daily index is "complete".
 
-<pre name="7a65" id="7a65" class="graf--pre graf-after--li">PUT /index/_settings?master_timeout=120s  
+```
+PUT /index/_settings?master_timeout=120s  
 {  
   "translog.disable_flush" : "false",  
     "index" : {  
         "refresh_interval" : "1s"  
     }  
-}</pre>
+}
+```
 
 Moulinette is the processing script. It's a small daemon written in Bash (with some ugly bashisms) that runs on every indexing node. It fetches lines in "todo" from the _yoko_ table, generates the logstash.conf with the source and destination index, and source and destination node and Logstash query. Then it runs Logstash, and once Logstash exits, switches the line to "done" if Logstash exit code is 0, or "failed" otherwise.
 
@@ -296,87 +301,18 @@ Moulinette is the processing script. It's a small daemon written in Bash (with s
 
 Once again, the main problem was being CPU bound. As you can see on that Marvel screenshot, the cluster was put under heavy load during the whole indexing process. Considering that we were both reading and writing on the same cluster, **with an indexing rate over 90,000 documents per second with 140,000 documents per second peaks**, this is not surprising at all.
 
-</div>
 
-<div class="section-inner sectionLayout--outsetColumn">
 
-<figure name="f987" id="f987" class="graf--figure graf--layoutOutsetCenter graf-after--p">
+![](https://d262ilb51hltx0.cloudfront.net/max/1200/1*GS5-m9fQJ9zpYiIUMzfX3w.png)
 
-<div class="aspectRatioPlaceholder is-locked" style="max-width: 1020px; max-height: 733px;">
-
-<div class="progressiveMedia js-progressiveMedia graf-image" data-image-id="1*GS5-m9fQJ9zpYiIUMzfX3w.png" data-width="2502" data-height="1799" data-action="zoom" data-action-value="1*GS5-m9fQJ9zpYiIUMzfX3w.png">![](https://d262ilb51hltx0.cloudfront.net/freeze/max/30/1*GS5-m9fQJ9zpYiIUMzfX3w.png?q=20)
-
-<canvas class="progressiveMedia-canvas js-progressiveMedia-canvas"></canvas>
-
-<noscript class="js-progressiveMedia-inner">![](https://d262ilb51hltx0.cloudfront.net/max/1200/1*GS5-m9fQJ9zpYiIUMzfX3w.png)</noscript>
-
-</div>
-
-</div>
-
-<figcaption class="imageCaption">Reindexing blackhole, 2 days after</figcaption>
-
-</figure>
-
-</div>
-
-<div class="section-inner layoutSingleColumn">
 
 Having a look at the CPU graphs, there was little we could to to improve the throughput without dropping Logstash and relying on a faster solution running on less nodes.
 
-</div>
-
-<div class="section-inner sectionLayout--outsetColumn">
-
-<figure name="4c02" id="4c02" class="graf--figure graf--layoutOutsetCenter graf-after--p">
-
-<div class="aspectRatioPlaceholder is-locked" style="max-width: 1020px; max-height: 355px;">
-
-<div class="progressiveMedia js-progressiveMedia graf-image" data-image-id="1*V-p5J-qKTIn8qfEo-MEFNA.png" data-width="2454" data-height="854" data-action="zoom" data-action-value="1*V-p5J-qKTIn8qfEo-MEFNA.png">![](https://d262ilb51hltx0.cloudfront.net/freeze/max/30/1*V-p5J-qKTIn8qfEo-MEFNA.png?q=20)
-
-<canvas class="progressiveMedia-canvas js-progressiveMedia-canvas"></canvas>
-
-<noscript class="js-progressiveMedia-inner">![](https://d262ilb51hltx0.cloudfront.net/max/1200/1*V-p5J-qKTIn8qfEo-MEFNA.png)</noscript>
-
-</div>
-
-</div>
-
-<figcaption class="imageCaption">CPU usage</figcaption>
-
-</figure>
-
-</div>
-
-<div class="section-inner layoutSingleColumn">
+![](https://d262ilb51hltx0.cloudfront.net/max/1200/1*V-p5J-qKTIn8qfEo-MEFNA.png)
 
 The disks operations show well the scroll / index processing. There was certainly some latency inside Logstash for the transform process, but we didn't track it.
 
-</div>
-
-<div class="section-inner sectionLayout--outsetColumn">
-
-<figure name="239b" id="239b" class="graf--figure graf--layoutOutsetCenter graf-after--p">
-
-<div class="aspectRatioPlaceholder is-locked" style="max-width: 1020px; max-height: 396px;">
-
-<div class="progressiveMedia js-progressiveMedia graf-image" data-image-id="1*B3yZFA1qh9GUjbmPM3OAPg.png" data-width="2442" data-height="948" data-action="zoom" data-action-value="1*B3yZFA1qh9GUjbmPM3OAPg.png">![](https://d262ilb51hltx0.cloudfront.net/freeze/max/30/1*B3yZFA1qh9GUjbmPM3OAPg.png?q=20)
-
-<canvas class="progressiveMedia-canvas js-progressiveMedia-canvas"></canvas>
-
-<noscript class="js-progressiveMedia-inner">![](https://d262ilb51hltx0.cloudfront.net/max/1200/1*B3yZFA1qh9GUjbmPM3OAPg.png)</noscript>
-
-</div>
-
-</div>
-
-<figcaption class="imageCaption">Disks operations</figcaption>
-
-</figure>
-
-</div>
-
-<div class="section-inner layoutSingleColumn">
+![](https://d262ilb51hltx0.cloudfront.net/max/1200/1*B3yZFA1qh9GUjbmPM3OAPg.png)
 
 The other problem was losing nodes. We had some hardware issues and lost some nodes here and there. This caused indexing from that node to crash and indexing to that node to stale since Logstash does not exit when the output endpoint crashes.
 
@@ -388,30 +324,32 @@ The next step is optimizing the indexes, moving from an average of 1500 Lucene s
 
 Our optimize script is extremely simple, starting with the indexes that have the most important number of deleted documents to save space.
 
-<pre name="1a65" id="1a65" class="graf--pre graf-after--p">#!/bin/sh</pre>
+```
+#!/bin/sh
 
-<pre name="2545" id="2545" class="graf--pre graf-after--pre">HOST=$1  
-CURL_BIN=$(which curl)</pre>
+HOST=$1
+CURL_BIN=$(which curl)
 
-<pre name="4173" id="4173" class="graf--pre graf-after--pre">if [ -z "$HOST" ]; then  
-  echo "Host is missing"  
-  exit 1  
-fi</pre>
+if [ -z "$HOST" ]; then
+  echo "Host is missing"
+  exit 1
+fi
 
-<pre name="92b3" id="92b3" class="graf--pre graf-after--pre">if [ -z "$CURL_BIN" ]; then  
-  echo "Curl binary is missing"  
-  exit 1  
-fi</pre>
+if [ -z "$CURL_BIN" ]; then
+  echo "Curl binary is missing"
+  exit 1
+fi
 
-<pre name="ec38" id="ec38" class="graf--pre graf-after--pre">for indice in $(${CURL_BIN} -XGET [http://$](http://$){HOST}:9200/_cat/indices | sort -rk 7 | awk '{print $3}'); do  
-  if [ ! -z "$indice" ]; then  
-    echo $(date +"%Y%m%d %H:%M") Processing indice ${indice}  
-    ${CURL_BIN} -XPOST [http://$](http://$){HOST}:9200/${indice}/_optimize?max_num_segments=1  
-    echo  
-  fi  
-done</pre>
+for indice in $(${CURL_BIN} -XGET http://${HOST}:9200/_cat/indices | sort -rk 7 | awk '{print $3}'); do
+  if [ ! -z "$indice" ]; then
+    echo $(date +"%Y%m%d %H:%M") Processing indice ${indice}
+    ${CURL_BIN} -XPOST http://${HOST}:9200/${indice}/_optimize?max_num_segments=1
+    echo
+  fi
+done
 
-<pre name="4bb9" id="4bb9" class="graf--pre graf-after--pre">exit 0</pre>
+exit 0
+```
 
 ### Conclusion
 
