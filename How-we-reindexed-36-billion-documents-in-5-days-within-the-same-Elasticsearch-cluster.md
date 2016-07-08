@@ -145,60 +145,14 @@ The first part of the process took 10 days. We had to fetch 30 billion documents
 The migration processes were running on 8 virtual machines with 4 core and 8GB RAM. Each machine was running a 8 processes of a [Scala](http://www.scala-lang.org/) homemade program.
 
 During the second part, we merged the data from the Kafka with data from 2 other Galera clusters and an Elasticsearch cluster before pushing them into Blackhole.
+![](https://d262ilb51hltx0.cloudfront.net/max/1200/1*VprP0CbgldLrl7j5k3OQGw.png)
 
-</div>
-
-<div class="section-inner sectionLayout--outsetColumn">
-
-<figure name="9f66" id="9f66" class="graf--figure graf--layoutOutsetCenter graf-after--p">
-
-<div class="aspectRatioPlaceholder is-locked" style="max-width: 1020px; max-height: 2161px;">
-
-<div class="progressiveMedia js-progressiveMedia graf-image" data-image-id="1*VprP0CbgldLrl7j5k3OQGw.png" data-width="2175" data-height="4609" data-action="zoom" data-action-value="1*VprP0CbgldLrl7j5k3OQGw.png">![](https://d262ilb51hltx0.cloudfront.net/freeze/max/30/1*VprP0CbgldLrl7j5k3OQGw.png?q=20)
-
-<canvas class="progressiveMedia-canvas js-progressiveMedia-canvas"></canvas>
-
-<noscript class="js-progressiveMedia-inner">![](https://d262ilb51hltx0.cloudfront.net/max/1200/1*VprP0CbgldLrl7j5k3OQGw.png)</noscript>
-
-</div>
-
-</div>
-
-<figcaption class="imageCaption">Blackhole initial migration</figcaption>
-
-</figure>
-
-</div>
-
-<div class="section-inner layoutSingleColumn">
 
 The merge and indexing parts took place on 8 virtual machines, each having 4 core and 8GB RAM. Each machine was running 8 indexing processes reading an offset of a Kafka partition.
 
 The indexer was shard aware. It had a mapping between the index it was writing on, its shards and the data node they were hosted on. This allowed to index directly on the right data nodes with the lowest possible network latency.
 
-</div>
-
-<div class="section-inner sectionLayout--outsetColumn">
-
-<figure name="f684" id="f684" class="graf--figure graf--layoutOutsetCenter graf-after--p">
-
-<div class="aspectRatioPlaceholder is-locked" style="max-width: 1020px; max-height: 526px;">
-
-<div class="progressiveMedia js-progressiveMedia graf-image" data-image-id="1*410xyNlmB38JcMF4Z_PP-Q.png" data-width="2325" data-height="1200" data-action="zoom" data-action-value="1*410xyNlmB38JcMF4Z_PP-Q.png">![](https://d262ilb51hltx0.cloudfront.net/freeze/max/30/1*410xyNlmB38JcMF4Z_PP-Q.png?q=20)
-
-<canvas class="progressiveMedia-canvas js-progressiveMedia-canvas"></canvas>
-
-<noscript class="js-progressiveMedia-inner">![](https://d262ilb51hltx0.cloudfront.net/max/1200/1*410xyNlmB38JcMF4Z_PP-Q.png)</noscript>
-
-</div>
-
-</div>
-
-</figure>
-
-</div>
-
-<div class="section-inner layoutSingleColumn">
+![](https://d262ilb51hltx0.cloudfront.net/max/1200/1*410xyNlmB38JcMF4Z_PP-Q.png)
 
 This part was not as smooth as we expected.
 
@@ -207,30 +161,7 @@ The first version of the indexer was developed in Scala, but for some reasons wa
 Surprisingly, the main bottleneck was neither one of the Galera clusters nor the Elasticsearch metadata cluster, but the Kafka queues. For some reasons, we could not read more than 10,000 documents per second per Kafka partition.
 
 The other unexpected bottleneck was the CPU. Surprisingly, we were CPU bound but the disks were not a problem (which is normal since we're using SSDs).
-
-</div>
-
-<div class="section-inner sectionLayout--outsetColumn">
-
-<figure name="bae0" id="bae0" class="graf--figure graf--layoutOutsetCenter graf-after--p">
-
-<div class="aspectRatioPlaceholder is-locked" style="max-width: 1020px; max-height: 541px;">
-
-<div class="progressiveMedia js-progressiveMedia graf-image" data-image-id="1*0hd_ND0DdQcTNcozpNjLLQ.png" data-width="2492" data-height="1322" data-action="zoom" data-action-value="1*0hd_ND0DdQcTNcozpNjLLQ.png">![](https://d262ilb51hltx0.cloudfront.net/freeze/max/30/1*0hd_ND0DdQcTNcozpNjLLQ.png?q=20)
-
-<canvas class="progressiveMedia-canvas js-progressiveMedia-canvas"></canvas>
-
-<noscript class="js-progressiveMedia-inner">![](https://d262ilb51hltx0.cloudfront.net/max/1200/1*0hd_ND0DdQcTNcozpNjLLQ.png)</noscript>
-
-</div>
-
-</div>
-
-</figure>
-
-</div>
-
-<div class="section-inner layoutSingleColumn">
+![](https://d262ilb51hltx0.cloudfront.net/max/1200/1*0hd_ND0DdQcTNcozpNjLLQ.png)
 
 After 9 days, the data was fully indexed and we could start playing with the data.
 
@@ -254,79 +185,16 @@ Logstash has both an Elasticsearch input, for reading, an Elasticsearch output, 
 
 We ran a few tests on Blackhole to determine which configuration was the best, and ended with 5000 documents scrolls and 10 indexing workers.
 
-</div>
-
-<div class="section-inner sectionLayout--outsetColumn">
-
-<figure name="e9b7" id="e9b7" class="graf--figure graf--layoutOutsetCenter graf-after--p">
-
-<div class="aspectRatioPlaceholder is-locked" style="max-width: 1020px; max-height: 846px;">
-
-<div class="progressiveMedia js-progressiveMedia graf-image" data-image-id="1*cr9GOSHSUXGJaobw0P2BpQ.png" data-width="2502" data-height="2076" data-action="zoom" data-action-value="1*cr9GOSHSUXGJaobw0P2BpQ.png">![](https://d262ilb51hltx0.cloudfront.net/freeze/max/30/1*cr9GOSHSUXGJaobw0P2BpQ.png?q=20)
-
-<canvas class="progressiveMedia-canvas js-progressiveMedia-canvas"></canvas>
-
-<noscript class="js-progressiveMedia-inner">![](https://d262ilb51hltx0.cloudfront.net/max/1200/1*cr9GOSHSUXGJaobw0P2BpQ.png)</noscript>
-
-</div>
-
-</div>
-
-<figcaption class="imageCaption">Testing with 5000 documents scroll and 10 workers</figcaption>
-
-</figure>
-
-</div>
-
-<div class="section-inner layoutSingleColumn">
+![](https://d262ilb51hltx0.cloudfront.net/max/1200/1*cr9GOSHSUXGJaobw0P2BpQ.png)
 
 For these tests, we were running with a production configuration, which explains the refreshes and segment count madness. Indeed, running with 0 replica was faster, but since we're using RAID0, this configuration was a no go.
 
 During the operation, both source and target nodes behaved without problems, specifically on the memory level.
 
-</div>
+![](https://d262ilb51hltx0.cloudfront.net/max/1200/1*vrjRxzOcC646Y22ZGUze0Q.png)</noscript>
 
-<div class="section-inner sectionLayout--outsetColumn">
+![](https://d262ilb51hltx0.cloudfront.net/max/1200/1*36ToaP7zGQY1J06QSkLceA.png)</noscript>
 
-<figure name="5c08" id="5c08" class="graf--figure graf--layoutOutsetCenter graf-after--p">
-
-<div class="aspectRatioPlaceholder is-locked" style="max-width: 1020px; max-height: 694px;">
-
-<div class="progressiveMedia js-progressiveMedia graf-image" data-image-id="1*vrjRxzOcC646Y22ZGUze0Q.png" data-width="2497" data-height="1699" data-action="zoom" data-action-value="1*vrjRxzOcC646Y22ZGUze0Q.png">![](https://d262ilb51hltx0.cloudfront.net/freeze/max/30/1*vrjRxzOcC646Y22ZGUze0Q.png?q=20)
-
-<canvas class="progressiveMedia-canvas js-progressiveMedia-canvas"></canvas>
-
-<noscript class="js-progressiveMedia-inner">![](https://d262ilb51hltx0.cloudfront.net/max/1200/1*vrjRxzOcC646Y22ZGUze0Q.png)</noscript>
-
-</div>
-
-</div>
-
-<figcaption class="imageCaption">Source node for reindexing</figcaption>
-
-</figure>
-
-<figure name="61cf" id="61cf" class="graf--figure graf--layoutOutsetCenter graf-after--figure">
-
-<div class="aspectRatioPlaceholder is-locked" style="max-width: 1020px; max-height: 685px;">
-
-<div class="progressiveMedia js-progressiveMedia graf-image" data-image-id="1*36ToaP7zGQY1J06QSkLceA.png" data-width="2502" data-height="1681" data-action="zoom" data-action-value="1*36ToaP7zGQY1J06QSkLceA.png">![](https://d262ilb51hltx0.cloudfront.net/freeze/max/30/1*36ToaP7zGQY1J06QSkLceA.png?q=20)
-
-<canvas class="progressiveMedia-canvas js-progressiveMedia-canvas"></canvas>
-
-<noscript class="js-progressiveMedia-inner">![](https://d262ilb51hltx0.cloudfront.net/max/1200/1*36ToaP7zGQY1J06QSkLceA.png)</noscript>
-
-</div>
-
-</div>
-
-<figcaption class="imageCaption">Target node behavior</figcaption>
-
-</figure>
-
-</div>
-
-<div class="section-inner layoutSingleColumn">
 
 For the first tests, we ran logstash against a full day of reindexation, using a simple Elasticsearch query:
 
