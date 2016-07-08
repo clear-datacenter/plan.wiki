@@ -34,7 +34,8 @@ All the filtered queries are ran with __cache=false._ ElasticSearch caches the f
 
 When running in production, our configuration is:
 
-<pre name="078b" id="078b" class="graf--pre graf-after--p">routing:  
+```
+routing:  
   allocation:  
     node_initial_primaries_recoveries: 20  
     node_concurrent_recoveries: 20  
@@ -43,9 +44,8 @@ When running in production, our configuration is:
       threshold_enabled: true  
       watermark:  
         low: 60%  
-        high: 78%</pre>
-
-<pre name="48b6" id="48b6" class="graf--pre graf-after--pre">index:  
+        high: 78%
+index:  
   number_of_shards: 12  
   number_of_replicas: 1  
   merge:  
@@ -95,17 +95,15 @@ threadpool:
     type: cached  
   index:  
     queue_size: 3000  
-    type: cached</pre>
+    type: cached
 
-<pre name="0f2e" id="0f2e" class="graf--pre graf-after--pre">bootstrap:  
-  mlockall: true</pre>
-
-<pre name="2f76" id="2f76" class="graf--pre graf-after--pre">memory:  
-  index_buffer_size: 10%</pre>
-
-<pre name="8f88" id="8f88" class="graf--pre graf-after--pre">http:  
-  max_content_length: 1024mb</pre>
-
+bootstrap:  
+  mlockall: true 
+memory:  
+  index_buffer_size: 10%
+http:  
+  max_content_length: 1024mb
+```
 After trying both ElasticSearch default_fs and mmapfs, we’ve picked up [niofs](https://www.elastic.co/guide/en/elasticsearch/reference/current/index-modules-store.html) for file system storage.
 
 > The NIO FS type stores the shard index on the file system (maps to Lucene [NIOFSDirectory](https://lucene.apache.org/core/5_2_0/core/org/apache/lucene/store/NIOFSDirectory.html)) using NIO. It allows multiple threads to read from the same file concurrently.
