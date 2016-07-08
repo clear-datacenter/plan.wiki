@@ -2,28 +2,10 @@ https://thoughts.t37.net/how-we-reindexed-36-billions-documents-in-5-days-within
 ### How we reindexed 36 billion documents in 5 days within the same Elasticsearch cluster
 
 <div class="section-inner sectionLayout--fullWidth">
+![](https://d262ilb51hltx0.cloudfront.net/freeze/max/30/1*Qt5GuHSszOCOyINuyix_sA.jpeg?q=20)
 
-<figure name="89f4" id="89f4" class="graf--figure graf--layoutFillWidth graf-after--h3">
 
-<div class="aspectRatioPlaceholder is-locked">
-
-<div class="progressiveMedia js-progressiveMedia graf-image" data-image-id="1*Qt5GuHSszOCOyINuyix_sA.jpeg" data-width="1650" data-height="1100">![](https://d262ilb51hltx0.cloudfront.net/freeze/max/30/1*Qt5GuHSszOCOyINuyix_sA.jpeg?q=20)
-
-<canvas class="progressiveMedia-canvas js-progressiveMedia-canvas"></canvas>
-
-<noscript class="js-progressiveMedia-inner">![](https://d262ilb51hltx0.cloudfront.net/max/2000/1*Qt5GuHSszOCOyINuyix_sA.jpeg)</noscript>
-
-</div>
-
-</div>
-
-<figcaption class="imageCaption">Prepairing to reindex the whole cluster ([credits](https://www.flickr.com/photos/ianvisits/5761337031/))</figcaption>
-
-</figure>
-
-</div>
-
-<div class="section-inner layoutSingleColumn">
+![](https://d262ilb51hltx0.cloudfront.net/max/2000/1*Qt5GuHSszOCOyINuyix_sA.jpeg)
 
 At [Synthesio](http://www.synthesio.com), we use [ElasticSearch](http://elastic.co) at various places to run complex queries that fetch up to 50 million rich documents out of tens of billion in the blink of an eye. Elasticsearch makes it fast and easily scalable where running the same queries over multiple MySQL clusters would take minutes and crash a few servers on the way. Every day, we push Elasticsearch boundaries further, and going deeper and deeper in its internals leads to even more love.
 
