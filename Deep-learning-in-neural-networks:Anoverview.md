@@ -1,0 +1,2 @@
+https://static.aminer.org/pdf/man/DeepLearningInNeuralNetworksOverview.JSchmidhuber2015.pdf
+关于深度学习的一个综述，O网页链接 瑞士AI IDSIA实验室Jürgen Schmidhuber教授的作品，他也算在神经网络上做了20来年，积累颇深，综述写得还算完整，包括各种方面，用深度学习做有导学习、无导学习、增强学习，还讨论了GPU实现。综述不长30来页，但概括了几百篇文章，值得一看。
