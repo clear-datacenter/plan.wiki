@@ -3,3 +3,6 @@ https://github.com/toshi-k/kaggle-denoising-dirty-documents
 如何将胶片中的黑底 蓝底去掉 只留下文字                  
                
 如何结合autoencoder的方法啊
+
+
+如何https://mzucker.github.io/2016/08/15/page-dewarping.html利用它来检测 胶片中文字的边框  自动切割胶片中的文本 
