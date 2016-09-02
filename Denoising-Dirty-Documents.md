@@ -8,4 +8,4 @@ https://github.com/toshi-k/kaggle-denoising-dirty-documents
 如何https://mzucker.github.io/2016/08/15/page-dewarping.html利用它来检测 胶片中文字的边框  自动切割胶片中的文本 
 
 https://github.com/clear-datacenter/NNProject_DeepMask
-如何利用这里的obejct 来实现文字提取
+如何利用这里的object detection  对象切割 来实现文字提取
