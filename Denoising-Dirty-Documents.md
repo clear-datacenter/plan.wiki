@@ -9,3 +9,6 @@ https://github.com/toshi-k/kaggle-denoising-dirty-documents
 
 https://github.com/clear-datacenter/NNProject_DeepMask
 如何利用这里的object detection  对象切割 来实现文字提取
+
+
+http://blog.csdn.net/u012759136/article/details/52434826  关于图像语义分割的总结和感悟 
