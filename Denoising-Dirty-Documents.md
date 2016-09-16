@@ -7,7 +7,7 @@ https://github.com/toshi-k/kaggle-denoising-dirty-documents
  【图像标注工具LabelImg】’LabelImg is a graphical image annotation tool and label object bounding boxes in images' by darrenl GitHub: O
 https://github.com/tzutalin/labelImg
 
-
+Applying OCR Technology for Receipt Recognition 中所使用的从背景中抠出来文本框的技术是否可以用在ocr胶片中文本区域的抠出来
 
 
 如何https://mzucker.github.io/2016/08/15/page-dewarping.html利用它来检测 胶片中文字的边框  自动切割胶片中的文本 
