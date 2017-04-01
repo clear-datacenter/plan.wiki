@@ -1,10 +1,7 @@
-[![An overview of gradient descent optimization algorithms](../content/images/2016/09/loss_function_image_tumblr.png)
+
 
 # An overview of gradient descent optimization algorithms
 
-](https://twitter.com/intent/tweet?text=An%20overview%20of%20gradient%20descent%20optimization%20algorithms%20%C2%BB&hashtags=optimization,deep learning,sgd&url=http://sebastianruder.com/optimizing-gradient-descent/)</header>
-
-<div id="post-content" class="post tag-optimization tag-deep-learning tag-sgd">
 
 Note: If you are looking for a review paper, this blog post is also available as an [article on arXiv](http://arxiv.org/abs/1609.04747).
 
